@@ -77,8 +77,10 @@ keys.addEventListener('click', e =>{
         const action = key.dataset.action
         const keyContent = key.textContent
         const displayedNum = display.textContent
+        const previousKeyType = calculator.dataset.previousKeyType
 
-        if(!action){ //if user clicked number key (i.e. keys with no data-action)
+        //if user clicked number key (i.e. keys with no data-action)
+        if(!action){ 
             //replace the displayed number if the calculator show '0' or if the previous key pressed is 'operator'
             if(displayedNum === '0' || previousKeyType === 'operator'){ 
                 display.textContent = keyContent //If the calculator shows 0, we want to replace the calculator’s display with the textContent of the clicked key.
@@ -87,10 +89,12 @@ keys.addEventListener('click', e =>{
             }
         }
 
+        //if user clicked decimal key 
         if(action === 'decimal'){
             display.textContent = displayedNum + '.' //to-do: check later if there are already decimal or not on the number, if so block the usage of deciaml key
         }
 
+        //if user clicked one of the operator keys
         if(
             action === 'add' ||
             action === 'subtract' ||
