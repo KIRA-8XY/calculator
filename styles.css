@@ -33,6 +33,8 @@ body {
     grid-auto-rows: 4rem;
     display: grid;
     grid-template-columns: repeat(4, 1fr);
+    grid-gap: 1px;
+    background: hsl(208, 24%, 74%);
 }
 
 .calculator__key {
