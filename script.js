@@ -13,3 +13,22 @@ const multiply = function(num1, num2) {
 const divide = function(num1, num2) {
     return num1 / num2;
 }
+
+let num1;
+let num2;
+let operation;
+
+const operate = function(num1, num2, operator){
+    switch(operator){
+        case '+':
+            return add(num1, num2);
+        case '-':
+            return subtract(num1, num2);
+        case '*':
+            return multiply(num1, num2);
+        case '/':
+            return divide(num1, num2);
+        default:
+            return 'Error: Invalid operator'
+    }
+}
