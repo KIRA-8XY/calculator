@@ -68,3 +68,14 @@ keys.addEventListener('click', function(e){
         }
     }
 })
+
+const output = document.querySelector('.calculator__output')
+
+keys.addEventListener('click', e =>{
+    if (e.target.matches('button')){
+        const key = e.target
+        const action = key.dataset.action
+        const keyContent = key.textContent
+        const displayedNum = output.textContent
+    }
+})
