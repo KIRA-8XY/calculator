@@ -47,9 +47,11 @@ body {
 
 }
 .calculator__key--operator {
+    background: hsl(208, 25%, 86%);
 
 }
 .calculator__key--enter {
     grid-column: 4 / 5; /* Start at column #4 and end at column #5 (the very right edge). */
     grid-row: 2 / span 4; /* Start at row #2 and span 4 rows */
+    background: hsl(357, 100%, 72%);
 }
