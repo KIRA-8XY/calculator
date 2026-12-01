@@ -11,6 +11,7 @@ const multiply = function(num1, num2) {
 };
 
 const divide = function(num1, num2) {
+    if (parseFloat(num2) === 0) return "Can't divide by zero!"
     return parseFloat(num1) / parseFloat(num2);
 }
 
@@ -157,14 +158,22 @@ keys.addEventListener('click', e =>{
         //if user clicked the equal button
         if(action === 'calculate'){
             const firstNum = calculator.dataset.firstValue
-            const operator = calculator.dataset.operator
-            //the second number is the currently displayed num (duh!)
+            const savedOperator = calculator.dataset.operator
             const secondNum = displayedNum
             
-            //finally we operate using the above data that we have
-            display.textContent = calculate(firstNum, operator, secondNum)
+            // prohibit incomplete equation such as '2 + =' 
+            const hasCompleteEquation =
+                previousKeyType === 'number' && //not operator but a number e.g. 2 + '2' not 2 + '='
+                firstNum !== undefined && 
+                savedOperator !== undefined;
 
-            calculator.dataset.previousKeyType = 'calculate' 
+            if (hasCompleteEquation){
+                //finally we operate using the above data that we have
+                display.textContent = calculate(firstNum, savedOperator, secondNum)
+
+                calculator.dataset.previousKeyType = 'calculate' 
+            }
+            
         }
 
         if (action === 'clear') {
