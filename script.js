@@ -85,5 +85,9 @@ keys.addEventListener('click', e =>{
                 display.textContent = displayedNum + keyContent //If the calculator shows a non-zero number, we want to append the clicked key to the displayed number
             }
         }
+
+        if(action === 'decimal'){
+            display.textContent = displayedNum + '.' //to-do: check later if there are already decimal or not on the number, if so block the usage of deciaml key
+        }
     }
 })
