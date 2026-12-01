@@ -96,7 +96,11 @@ keys.addEventListener('click', e =>{
         //if user clicked number key (i.e. keys with no data-action)
         if(!action){ 
             //replace the displayed number if the calculator show '0' or if the previous key pressed is 'operator'
-            if(displayedNum === '0' || previousKeyType === 'operator'){ 
+            if(
+                displayedNum === '0' || 
+                previousKeyType === 'operator' ||
+                previousKeyType === 'calculate' 
+            ){ 
                 display.textContent = keyContent //If the calculator shows 0, we want to replace the calculator’s display with the textContent of the clicked key.
             } else {
                 display.textContent = displayedNum + keyContent //If the calculator shows a non-zero number, we want to append the clicked key to the displayed number
@@ -145,7 +149,8 @@ keys.addEventListener('click', e =>{
             //finally we operate using the above data that we have
             display.textContent = calculate(firstNum, operator, secondNum)
 
-            
+            calculator.dataset.previousKeyType = 'calculate' 
+
 
 
 
