@@ -84,6 +84,13 @@ const calculate = function(n1, operator, n2){
     }
 }
 
+const formatResult = function(result){
+    if (typeof result === 'number' && Number.isFinite(result)) {
+        return Number(result.toFixed(5))
+    }
+    return result
+}
+
 const display = document.querySelector('.calculator__output')
 
 keys.addEventListener('click', e =>{
@@ -137,7 +144,7 @@ keys.addEventListener('click', e =>{
                     displayedNum
                     
                 )
-                display.textContent = result
+                display.textContent = formatResult(result)
                 calculator.dataset.firstValue = result
             } else {
                 calculator.dataset.firstValue = displayedNum
@@ -169,7 +176,7 @@ keys.addEventListener('click', e =>{
 
             if (hasCompleteEquation){
                 //finally we operate using the above data that we have
-                display.textContent = calculate(firstNum, savedOperator, secondNum)
+                display.textContent = formatResult(calculate(firstNum, savedOperator, secondNum))
 
                 calculator.dataset.previousKeyType = 'calculate' 
             }
