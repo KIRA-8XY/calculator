@@ -73,7 +73,7 @@ const display = document.querySelector('.calculator__output')
 
 keys.addEventListener('click', e =>{
     if (e.target.matches('button')){
-        const key = e.target 
+        const key = e.target //the clicked key
         const action = key.dataset.action
         const keyContent = key.textContent
         const displayedNum = display.textContent
@@ -89,5 +89,25 @@ keys.addEventListener('click', e =>{
         if(action === 'decimal'){
             display.textContent = displayedNum + '.' //to-do: check later if there are already decimal or not on the number, if so block the usage of deciaml key
         }
+
+        if(
+            action === 'add' ||
+            action === 'subtract' ||
+            action === 'multiply' ||
+            action === 'divide' 
+        ){
+            //user pressed operator keys; add 'is-depressed' class to subsequent keys
+            key.classList.add('.is-depressed') 
+            
+            //add custom attribute to tell if the previous key pressed is operator key
+            calculator.dataset.previousKeyType = 'operator' 
+        }
+
+        // Remove .is-depressed class from all keys
+        Array.from(key.parentNode.chilren).forEach(k=>(
+            k.classList.remove('.is-depressed')
+        )
+    )
     }
+
 })
