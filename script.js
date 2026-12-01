@@ -128,15 +128,30 @@ keys.addEventListener('click', e =>{
         )
             // Highlight the button that was just clicked.
             key.classList.add('is-depressed') 
+
+            if (previousKeyType === 'number' && calculator.dataset.operator){
+                const result = calculate(
+                    calculator.dataset.firstValue,
+                    calculator.dataset.operator,
+                    displayedNum
+                    
+                )
+                display.textContent = result
+                calculator.dataset.firstValue = result
+            } else {
+                calculator.dataset.firstValue = displayedNum
+            }
             
             // Remember that the latest key was an operator.
             calculator.dataset.previousKeyType = 'operator' 
 
-            //store the calculator's displayed value as the first number before we erase it!
-            calculator.dataset.firstValue = displayedNum
-
-            //store the operator as well
+            // //store the operator as well
             calculator.dataset.operator = action
+
+            // //store the calculator's displayed value as the first number before we erase it!
+            // calculator.dataset.firstValue = displayedNum
+
+
         }
 
         //if user clicked the equal button
@@ -145,15 +160,18 @@ keys.addEventListener('click', e =>{
             const operator = calculator.dataset.operator
             //the second number is the currently displayed num (duh!)
             const secondNum = displayedNum
-
+            
             //finally we operate using the above data that we have
             display.textContent = calculate(firstNum, operator, secondNum)
 
             calculator.dataset.previousKeyType = 'calculate' 
+        }
 
-
-
-
+        if (action === 'clear') {
+            display.textContent = '0'
+            delete calculator.dataset.firstValue
+            delete calculator.dataset.operator
+            delete calculator.dataset.previousKeyType
         }
 
 
