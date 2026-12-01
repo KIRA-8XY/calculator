@@ -1,17 +1,17 @@
 const add = function(num1, num2) {
-    return num1 + num2;
+    return parseFloat(num1) + parseFloat(num2);
 };
 
 const subtract = function(num1, num2) {
-    return num1 - num2;
+    return parseFloat(num1) - parseFloat(num2);
 };
 
 const multiply = function(num1, num2) {
-	return num1 * num2;
+	return parseFloat(num1) * parseFloat(num2);
 };
 
 const divide = function(num1, num2) {
-    return num1 / num2;
+    return parseFloat(num1) / parseFloat(num2);
 }
 
 let num1;
@@ -36,38 +36,52 @@ const operate = function(num1, num2, operator){
 const calculator = document.querySelector('.calculator')
 const keys = document.querySelector('.calculator__keys')
 
-keys.addEventListener('click', function(e){
-    if(e.target.matches('button')){
-        //do something
-        const key = e.target
-        const action = key.dataset.action
+// keys.addEventListener('click', function(e){
+//     if(e.target.matches('button')){
+//         //do something
+//         const key = e.target
+//         const action = key.dataset.action
 
-        if(!action){
-            console.log('number key!')
-        }
+//         if(!action){
+//             console.log('number key!')
+//         }
 
-        if(
-            action === 'add' ||
-            action === 'subtract' ||
-            action === 'multiply' ||
-            action === 'divide' 
-        ){
-            console.log('operator key!')
-        }
+//         if(
+//             action === 'add' ||
+//             action === 'subtract' ||
+//             action === 'multiply' ||
+//             action === 'divide' 
+//         ){
+//             console.log('operator key!')
+//         }
 
-        if (action === 'decimal') {
-        console.log('decimal key!')
-        }
+//         if (action === 'decimal') {
+//         console.log('decimal key!')
+//         }
 
-        if (action === 'clear') {
-        console.log('clear key!')
-        }
+//         if (action === 'clear') {
+//         console.log('clear key!')
+//         }
 
-        if (action === 'calculate') {
-        console.log('equal key!')
-        }
+//         if (action === 'calculate') {
+//         console.log('equal key!')
+//         }
+//     }
+// })
+
+const calculate = function(n1, operator, n2){
+
+    switch (operator){
+        case 'add':
+            return add(n1, n2)
+        case 'subtract':
+            return subtract(n1, n2)
+        case 'multiply':
+            return subtract(n1, n2)
+        case 'divide':
+            return divide(n1, n2)
     }
-})
+}
 
 const display = document.querySelector('.calculator__output')
 
@@ -101,18 +115,40 @@ keys.addEventListener('click', e =>{
             action === 'multiply' ||
             action === 'divide' 
         ){
-            //user pressed operator keys; add 'is-depressed' class to subsequent keys
+
+            // Get all the keypad's buttons and remove the highlight from each one.
+            Array.from(key.parentNode.children).forEach(k=>(
+                k.classList.remove('is-depressed')
+            )
+        )
+            // Highlight the button that was just clicked.
             key.classList.add('is-depressed') 
             
-            //add custom attribute to tell if the previous key pressed is operator key
+            // Remember that the latest key was an operator.
             calculator.dataset.previousKeyType = 'operator' 
+
+            //store the calculator's displayed value as the first number before we erase it!
+            calculator.dataset.firstValue = displayedNum
+
+            //store the operator as well
+            calculator.dataset.operator = action
         }
 
-        // Remove .is-depressed class from all keys
-        Array.from(key.parentNode.children).forEach(k=>(
-            k.classList.remove('is-depressed')
-        )
-    )
+        //if user clicked the equal button
+        if(action === 'calculate'){
+            const firstNum = calculator.dataset.firstValue
+            const operator = calculator.dataset.operator
+            //the second number is the currently displayed num (duh!)
+            const secondNum = displayedNum
+
+            //finally we operate using the above data that we have
+            display.textContent = calculate(firstValue, operator, secondValue)
+
+
+
+        }
+
+
     }
 
 })
