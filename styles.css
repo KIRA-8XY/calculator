@@ -15,6 +15,11 @@ body {
     
 }
 .calculator__output {
+    min-height: 4rem;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
     font-size: 2rem;
     text-align: end; /* This is the Logical Property for text-align: right; and has very good browser support. */
     background: hsl(202, 11%, 29%); /* background color */
@@ -25,6 +30,7 @@ body {
 
 }
 .calculator__keys {
+    grid-auto-rows: 4rem;
     display: grid;
     grid-template-columns: repeat(4, 1fr);
 }
