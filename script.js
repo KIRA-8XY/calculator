@@ -102,15 +102,15 @@ keys.addEventListener('click', e =>{
             action === 'divide' 
         ){
             //user pressed operator keys; add 'is-depressed' class to subsequent keys
-            key.classList.add('.is-depressed') 
+            key.classList.add('is-depressed') 
             
             //add custom attribute to tell if the previous key pressed is operator key
             calculator.dataset.previousKeyType = 'operator' 
         }
 
         // Remove .is-depressed class from all keys
-        Array.from(key.parentNode.chilren).forEach(k=>(
-            k.classList.remove('.is-depressed')
+        Array.from(key.parentNode.children).forEach(k=>(
+            k.classList.remove('is-depressed')
         )
     )
     }
