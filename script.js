@@ -69,13 +69,21 @@ keys.addEventListener('click', function(e){
     }
 })
 
-const output = document.querySelector('.calculator__output')
+const display = document.querySelector('.calculator__output')
 
 keys.addEventListener('click', e =>{
     if (e.target.matches('button')){
-        const key = e.target
+        const key = e.target 
         const action = key.dataset.action
         const keyContent = key.textContent
-        const displayedNum = output.textContent
+        const displayedNum = display.textContent
+
+        if(!action){ //if user clicked number key (i.e. keys with no data-action)
+            if(displayedNum === '0'){
+                display.textContent = keyContent //If the calculator shows 0, we want to replace the calculator’s display with the textContent of the clicked key.
+            } else {
+                display.textContent = displayedNum + keyContent //If the calculator shows a non-zero number, we want to append the clicked key to the displayed number
+            }
+        }
     }
 })
