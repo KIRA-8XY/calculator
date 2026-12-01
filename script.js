@@ -18,20 +18,20 @@ let num1;
 let num2;
 let operator;
 
-const operate = function(num1, num2, operator){
-    switch(operator){
-        case '+':
-            return add(num1, num2);
-        case '-':
-            return subtract(num1, num2);
-        case '*':
-            return multiply(num1, num2);
-        case '/':
-            return divide(num1, num2);
-        default:
-            return 'Error: Invalid operator'
-    }
-}
+// const operate = function(num1, num2, operator){
+//     switch(operator){
+//         case '+':
+//             return add(num1, num2);
+//         case '-':
+//             return subtract(num1, num2);
+//         case '*':
+//             return multiply(num1, num2);
+//         case '/':
+//             return divide(num1, num2);
+//         default:
+//             return 'Error: Invalid operator'
+//     }
+// }
 
 const calculator = document.querySelector('.calculator')
 const keys = document.querySelector('.calculator__keys')
@@ -77,7 +77,7 @@ const calculate = function(n1, operator, n2){
         case 'subtract':
             return subtract(n1, n2)
         case 'multiply':
-            return subtract(n1, n2)
+            return multiply(n1, n2)
         case 'divide':
             return divide(n1, n2)
     }
@@ -101,6 +101,7 @@ keys.addEventListener('click', e =>{
             } else {
                 display.textContent = displayedNum + keyContent //If the calculator shows a non-zero number, we want to append the clicked key to the displayed number
             }
+            calculator.dataset.previousKeyType = 'number'
         }
 
         //if user clicked decimal key 
@@ -142,7 +143,9 @@ keys.addEventListener('click', e =>{
             const secondNum = displayedNum
 
             //finally we operate using the above data that we have
-            display.textContent = calculate(firstValue, operator, secondValue)
+            display.textContent = calculate(firstNum, operator, secondNum)
+
+            
 
 
 
