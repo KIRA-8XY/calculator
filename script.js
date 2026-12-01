@@ -16,7 +16,7 @@ const divide = function(num1, num2) {
 
 let num1;
 let num2;
-let operation;
+let operator;
 
 const operate = function(num1, num2, operator){
     switch(operator){
