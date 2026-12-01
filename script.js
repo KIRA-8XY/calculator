@@ -32,3 +32,4 @@ const operate = function(num1, num2, operator){
             return 'Error: Invalid operator'
     }
 }
+
