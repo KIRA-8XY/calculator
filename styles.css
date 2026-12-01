@@ -23,7 +23,8 @@ body {
 
 }
 .calculator__keys {
-
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
 }
 
 .calculator__key {
