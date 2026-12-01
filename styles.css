@@ -13,6 +13,8 @@ body {
     
 }
 .calculator__output {
+    font-size: 2rem;
+    text-align: end;
 
 }
 .calculator__keys {
